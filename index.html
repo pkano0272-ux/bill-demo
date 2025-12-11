@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Bill No. 7 - SHAILESH BHAI (EICHER)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<style>
+  /* Base */
+  :root {
+    --text: #1a1a1a;
+    --muted: #666;
+    --border: #d9d9d9;
+    --header-bg: #f5f7fa;
+    --accent: #0b5ed7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #fafafa;
+    color: var(--text);
+    font: 13px/1.5 "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  }
+
+  /* Page container */
+  .bill {
+    max-width: 100%;
+    background: #fff;
+    border: 1px solid #eee;
+    box-shadow: 0 3px 16px rgba(0,0,0,0.06);
+  }
+  .bill__pad { padding: 24px; }
+
+  /* Header */
+  .bill__top {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 16px;
+    align-items: start;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+  }
+  .party-title {
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.2px;
+    color: #222;
+    margin: 0 0 6px;
+  }
+  .label { color: var(--muted); font-weight: 600; }
+  .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+  .small { font-size: 12px; color: var(--muted); }
+
+  /* Company block */
+  .company {
+    background: var(--header-bg);
+    border: 1px solid var(--border);
+    padding: 12px 14px;
+    border-radius: 6px;
+  }
+  .company .name {
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 6px;
+  }
+
+  /* Bill meta */
+  .meta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .meta .chip {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 10px;
+    background: #fff;
+  }
+  .meta .chip .k { color: var(--muted); margin-right: 6px; }
+  .meta .chip .v { font-weight: 700; }
+
+  /* Table */
+  .table-wrap {
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  thead th {
+    background: var(--header-bg);
+    color: #222;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 8px;
+  }
+  tbody td {
+    border-bottom: 1px solid #eee;
+    padding: 9px 8px;
+    color: #222;
+    vertical-align: middle;
+    word-wrap: break-word;
+  }
+  tbody tr:nth-child(even) td { background: #fcfdff; }
+
+  /* Column widths & alignment */
+  .col-sr { width: 68px; text-align: center; }
+  .col-date { width: 120px; text-align: center; }
+  .col-from {width: 210px;text-align: center;}
+  .col-to {width: 210px;text-align: center;}
+  .col-amt {width: 110px;text-align: center;font-weight: 700;}
+  .col-rem {width: 132px;color: #333;text-align: center;}
+
+  /* Total */
+  .total {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    align-items: center;
+    margin-top: 14px;
+  }
+  .total-box {
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    background: #fff;
+  }
+  .total-label { color: var(--muted); font-weight: 700; }
+  .total-value { font-weight: 800; font-size: 16px; color: #111; }
+
+  /* Sign */
+  .sign {
+    margin-top: 26px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+  }
+  .sign .line {
+    width: 180px;
+    height: 1px;
+    background: var(--border);
+  }
+  .sign .text {
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    color: #222;
+  }
+
+  /* Print */
+  @media print {
+    body { background: #fff; }
+    .bill {
+      border: none;
+      box-shadow: none;
+      margin: 0;
+      max-width: none;
+    }
+    .bill__pad { padding: 16mm; }
+    .table-wrap { border-radius: 0; }
+    thead th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    tr, td, th { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+  <section class="bill">
+    <div class="bill__pad">
+
+      <!-- Top: Party + Company -->
+      <div class="bill__top">
+        <div>
+          <h1 class="party-title">SHAILESH BHAI (EICHER)</h1>
+          <div>
+            <span class="label">Address:</span>
+            <span>GANESH DAVELOPERS, NR. Krishna Bunglows, New Ranip, AHMEDABAD.</span>
+          </div>
+          <div class="meta">
+            <div class="chip"><span class="k">Bill No:</span><span class="v mono">7</span></div>
+            <div class="chip"><span class="k">Date:</span><span class="v mono">8-12-25</span></div>
+          </div>
+        </div>
+
+        <div class="company">
+          <div class="name">M/S: Spartan Builders Pvt Ltd.</div>
+          <div>805,806,807 Interstellar, off SBR (Sindhu Bhavan Road), Juggernaut to Baghban c Roads, Thaltej, Ahmedabad, Gujarat - 380059, India.</div>
+          <div class="small mono" style="margin-top:6px;">India</div>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-sr">SR NO.</th>
+              <th class="col-date">DATE</th>
+              <th class="col-from">FROM</th>
+              <th class="col-to">TO</th>
+              <th class="col-amt">AMOUNT</th>
+              <th class="col-rem">REMARK</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-sr mono">1</td>
+              <td class="col-date mono">15-11-2025</td>
+              <td class="col-from">Serenity showcase</td>
+              <td class="col-to">Bharat scaffolding</td>
+              <td class="col-amt mono">3000</td>
+              <td class="col-rem">Vertical</td>
+            </tr>
+            <tr>
+              <td class="col-sr mono">2</td>
+              <td class="col-date mono">20-11-2025</td>
+              <td class="col-from">Serenity showcase</td>
+              <td class="col-to">Bharat scaffolding</td>
+              <td class="col-amt mono">3000</td>
+              <td class="col-rem">Vertical</td>
+            </tr>
+            <tr>
+              <td class="col-sr mono">3</td>
+              <td class="col-date mono">21-11-2025</td>
+              <td class="col-from">Shilp celestial</td>
+              <td class="col-to">Venus</td>
+              <td class="col-amt mono">2000</td>
+              <td class="col-rem">Channel</td>
+            </tr>
+            <tr>
+              <td class="col-sr mono">4</td>
+              <td class="col-date mono">22-11-2025</td>
+              <td class="col-from">Shilp celestial</td>
+              <td class="col-to">Venus</td>
+              <td class="col-amt mono">2000</td>
+              <td class="col-rem">Laser</td>
+            </tr>
+            <tr>
+              <td class="col-sr mono">5</td>
+              <td class="col-date mono">23-11-2025</td>
+              <td class="col-from">Shilp celestial</td>
+              <td class="col-to">Zydus</td>
+              <td class="col-amt mono">3000</td>
+              <td class="col-rem">Labour saman</td>
+            </tr>
+            <tr>
+              <td class="col-sr mono">6</td>
+              <td class="col-date mono">24-11-2025</td>
+              <td class="col-from">Serenity showcase</td>
+              <td class="col-to">Bharat scaffolding</td>
+              <td class="col-amt mono">3000</td>
+              <td class="col-rem">Channel</td>
+            </tr>
+            <tr>
+              <td class="col-sr mono">7</td>
+              <td class="col-date mono">25-11-2025</td>
+              <td class="col-from">Shilp celestial</td>
+              <td class="col-to">Venus</td>
+              <td class="col-amt mono">2000</td>
+              <td class="col-rem">Channel</td>
+            </tr>
+            <tr>
+              <td class="col-sr mono">8</td>
+              <td class="col-date mono">26-11-2025</td>
+              <td class="col-from">Shilp celestial</td>
+              <td class="col-to">Venus</td>
+              <td class="col-amt mono">2000</td>
+              <td class="col-rem">Tata box</td>
+            </tr>
+            <tr>
+              <td class="col-sr mono">9</td>
+              <td class="col-date mono">28-11-2025</td>
+              <td class="col-from">Shilp celestial</td>
+              <td class="col-to">Venus</td>
+              <td class="col-amt mono">2000</td>
+              <td class="col-rem">G teka</td>
+            </tr>
+            <tr>
+              <td class="col-sr mono">10</td>
+              <td class="col-date mono">28-11-2025</td>
+              <td class="col-from">Venus</td>
+              <td class="col-to">Zydus</td>
+              <td class="col-amt mono">3000</td>
+              <td class="col-rem">Padkha</td>
+            </tr>
+            <tr>
+              <td class="col-sr mono">11</td>
+              <td class="col-date mono">29-11-2025</td>
+              <td class="col-from">Shilp celestial</td>
+              <td class="col-to">Venus</td>
+              <td class="col-amt mono">2000</td>
+              <td class="col-rem">Tata box</td>
+            </tr>
+            <tr>
+              <td class="col-sr mono">12</td>
+              <td class="col-date mono">30-11-2025</td>
+              <td class="col-from">Shilp celestial</td>
+              <td class="col-to">Venus</td>
+              <td class="col-amt mono">2000</td>
+              <td class="col-rem">Peri</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Total + Sign -->
+      <div class="total">
+        <div></div>
+        <div class="total-box">
+          <div class="total-label">TOTAL</div>
+          <div class="total-value mono">29000</div>
+        </div>
+      </div>
+
+      <div class="sign">
+        <div class="line" aria-hidden="true"></div>
+        <div class="text">SIGN</div>
+      </div>
+
+    </div>
+  </section>
+</body>
+</html>
